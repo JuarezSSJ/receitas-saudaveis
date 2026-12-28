@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Receitas Saudáveis</title>
+<meta name="theme-color" content="#2e7d4f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Receitas">
 <meta name="description" content="Caderno de receitas saudáveis práticas para a semana, com crédito e link do post original de cada criadora.">
 <style>
 :root{--bg:#faf7f2;--card:#fff;--text:#22201c;--muted:#6f6a61;--line:#e7e0d4;--accent:#2e7d4f;--chip:#f1ebdf;
@@ -213,6 +220,7 @@ window.addEventListener("scroll",()=>{
 },{passive:true});
 $("#toFilters").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
 render();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 // Sincroniza com a planilha (se falhar, fica a copia embutida)
 function parseCSV(text){
   const rows=[];let row=[],cell="",q=false;
